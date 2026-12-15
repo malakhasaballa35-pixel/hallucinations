@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محقق الهلوسة</title>
+ 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+    <h1>🕵️ محقق الهلوسة</h1>
+    <p>
+        اكتشف أخطاء الذكاء الاصطناعي وتعلم أهمية المراجعة البشرية.
+    </p>
+  <a href="review.html" class="review-btn">
+    أهمية المراجعة البشرية
+</a>
+</header>
+ 
+<div class="container">
+ 
+    <div class="info-card">
+        <h2>ما هي الهلوسة؟</h2>
+        <p>
+            الهلوسة هي عندما يقدم الذكاء الاصطناعي معلومة تبدو صحيحة
+            لكنها في الحقيقة خاطئة أو مختلفة.
+        </p>
+    </div>
+ 
+    <div class="score">
+        النقاط: <span id="score">0</span>
+    </div>
+ 
+    <div class="detective-box">
+ 
+        <div class="question">
+            هل هذه المعلومة صحيحة أم هلوسة؟
+        </div>
+ 
+        <div class="answer" id="answer"></div>
+ 
+        <div class="buttons">
+            <button class="true" onclick="checkAnswer(true)">
+                ✅ صحيحة
+            </button>
+ 
+            <button class="false" onclick="checkAnswer(false)">
+                ❌ هلوسة
+            </button>
+        </div>
+ 
+        <div class="result" id="result"></div>
+      <button id="restartBtn" onclick="restartGame()" style="display:none;">
+    🔄 إعادة اللعب
+</button>
+ 
+    </div>
+ 
+</div>
+ 
+<footer>
+   المراجعة البشرية والذكاء الاصطناعي
+</footer>
+ 
+<script src="script.js"></script>
+ 
+</body>
+</html>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    color:#38bdf8;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#cbd5e1;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+}
+
+.info-card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.info-card h2{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+.score{
+    text-align:center;
+    font-size:1.6rem;
+    margin:20px 0;
+    color:#fbbf24;
+}
+
+.detective-box{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+}
+
+.question{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.answer{
+    background:#0f172a;
+    padding:20px;
+    border-right:5px solid #38bdf8;
+    border-radius:10px;
+    margin-bottom:20px;
+    line-height:1.8;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:1rem;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.true{
+    background:#22c55e;
+    color:white;
+}
+
+.false{
+    background:#ef4444;
+    color:white;
+}
+
+.result{
+    margin-top:20px;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    color:#94a3b8;
+  .review-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+}
+ 
+.review-btn:hover{
+    background:#0ea5e9;
+}
+ 
+#restartBtn{
+    margin-top:20px;
+    background:#fbbf24;
+    color:#000;
+}
+
+}
+const questions = [
+
+{
+    text:"عاصمة مصر هي القاهرة.",
+    correct:true,
+    explanation:"ممتاز ✅ هذه معلومة صحيحة."
+},
+
+{
+    text:"مصر تقع في أمريكا الجنوبية.",
+    correct:false,
+    explanation:"هلوسة ❌ مصر تقع في قارة أفريقيا."
+},
+
+{
+    text:"ألبرت أينشتاين اخترع الإنترنت.",
+    correct:false,
+    explanation:"هلوسة ❌ هذه معلومة غير صحيحة."
+},
+
+{
+    text:"الماء يتكون من الهيدروجين والأكسجين.",
+    correct:true,
+    explanation:"صحيح ✅"
+},
+
+{
+    text:"الشمس تدور حول الأرض يومياً.",
+    correct:false,
+    explanation:"هلوسة ❌ الأرض هي التي تدور حول نفسها."
+},
+
+{
+    text:"الذكاء الاصطناعي قد ينتج معلومات غير دقيقة أحياناً.",
+    correct:true,
+    explanation:"صحيح ✅ لذلك نحتاج للمراجعة البشرية."
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+const answerBox = document.getElementById("answer");
+const resultBox = document.getElementById("result");
+const scoreBox = document.getElementById("score");
+
+function loadQuestion(){
+    answerBox.textContent = questions[current].text;
+    resultBox.textContent = "";
+}
+
+function checkAnswer(userChoice){
+
+    if(userChoice === questions[current].correct){
+
+        score++;
+        scoreBox.textContent = score;
+
+        resultBox.style.color = "#22c55e";
+        resultBox.textContent =
+        "إجابة صحيحة! " +
+        questions[current].explanation;
+
+    }else{
+
+        resultBox.style.color = "#ef4444";
+        resultBox.textContent =
+        "إجابة خاطئة. " +
+        questions[current].explanation;
+    }
+
+    setTimeout(()=>{
+
+        current++;
+
+        if(current >= questions.length){
+
+    answerBox.innerHTML = `
+    🎉 انتهت اللعبة!
+
+    <br><br>
+
+    نتيجتك:
+    ${score} / ${questions.length}
+    `;
+
+    resultBox.textContent = "";
+
+    document.getElementById("restartBtn").style.display = "block";
+
+}else{
+    loadQuestion();
+}
+    },2000);
+}
+function restartGame(){
+
+    current = 0;
+    score = 0;
+
+    scoreBox.textContent = score;
+
+    document.getElementById("restartBtn").style.display = "none";
+
+    loadQuestion();
+}
