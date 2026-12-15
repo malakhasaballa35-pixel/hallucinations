@@ -17,59 +17,8 @@
   <a href="review.html" class="review-btn">
     أهمية المراجعة البشرية
 </a>
-</header>
- 
-<div class="container">
- 
-    <div class="info-card">
-        <h2>ما هي الهلوسة؟</h2>
-        <p>
-            الهلوسة هي عندما يقدم الذكاء الاصطناعي معلومة تبدو صحيحة
-            لكنها في الحقيقة خاطئة أو مختلفة.
-        </p>
-    </div>
- 
-    <div class="score">
-        النقاط: <span id="score">0</span>
-    </div>
- 
-    <div class="detective-box">
- 
-        <div class="question">
-            هل هذه المعلومة صحيحة أم هلوسة؟
-        </div>
- 
-        <div class="answer" id="answer"></div>
- 
-        <div class="buttons">
-            <button class="true" onclick="checkAnswer(true)">
-                ✅ صحيحة
-            </button>
- 
-            <button class="false" onclick="checkAnswer(false)">
-                ❌ هلوسة
-            </button>
-        </div>
- 
-        <div class="result" id="result"></div>
-      <button id="restartBtn" onclick="restartGame()" style="display:none;">
-    🔄 إعادة اللعب
-</button>
- 
-    </div>
- 
-</div>
- 
-<footer>
-   المراجعة البشرية والذكاء الاصطناعي
-</footer>
- 
-<script src="script.js"></script>
- 
-</body>
-</html>
-<style>
-*{
+    <style>
+        *{
     margin:0;
     padding:0;
     box-sizing:border-box;
@@ -204,6 +153,57 @@ footer{
     color:#000;
 }
 </style>
+</header>
+ 
+<div class="container">
+ 
+    <div class="info-card">
+        <h2>ما هي الهلوسة؟</h2>
+        <p>
+            الهلوسة هي عندما يقدم الذكاء الاصطناعي معلومة تبدو صحيحة
+            لكنها في الحقيقة خاطئة أو مختلفة.
+        </p>
+    </div>
+ 
+    <div class="score">
+        النقاط: <span id="score">0</span>
+    </div>
+ 
+    <div class="detective-box">
+ 
+        <div class="question">
+            هل هذه المعلومة صحيحة أم هلوسة؟
+        </div>
+ 
+        <div class="answer" id="answer"></div>
+ 
+        <div class="buttons">
+            <button class="true" onclick="checkAnswer(true)">
+                ✅ صحيحة
+            </button>
+ 
+            <button class="false" onclick="checkAnswer(false)">
+                ❌ هلوسة
+            </button>
+        </div>
+ 
+        <div class="result" id="result"></div>
+      <button id="restartBtn" onclick="restartGame()" style="display:none;">
+    🔄 إعادة اللعب
+</button>
+ 
+    </div>
+ 
+</div>
+ 
+<footer>
+   المراجعة البشرية والذكاء الاصطناعي
+</footer>
+ 
+<script src="script.js"></script>
+
+<style>
+
 <script>
 }
 const questions = [
@@ -314,3 +314,5 @@ function restartGame(){
     loadQuestion();
 }
 </script>
+    </body>
+    </html>
